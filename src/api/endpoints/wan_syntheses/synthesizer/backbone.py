@@ -177,20 +177,23 @@ def _on_land(
     return {key: segment for key, segment in fiber.items() if not segment.submarine}
 
 
+def _without(
+    city: str, fiber: dict[tuple[str, str], FiberSegment]
+) -> dict[tuple[str, str], FiberSegment]:
+    return {key: segment for key, segment in fiber.items() if city not in key}
+
+
 def _circuit_around(
     city: str, circuits: list[SynthesisCircuit], drawn: _DrawnFiber
 ) -> SynthesisCircuit | None:
-    fiber = {
-        key: segment for key, segment in drawn.whole.items() if city not in key
-    }
-    land = _on_land(fiber)
+    open_to = (_without(city, drawn.selected), _without(city, drawn.whole))
     reach = reachable_over(build_adjacency(_on_land(drawn.whole)))
     for near, far in _pairs_across(city, circuits, drawn):
         joined = far in reach.get(near, frozenset())
-        found = _pinned_circuit((near, far), land if joined else fiber)
-        if found is None:
-            continue
-        return replace(found, reason=CIRCUIT_FOR_RELIEF)
+        for fiber in open_to:
+            found = _pinned_circuit((near, far), _on_land(fiber) if joined else fiber)
+            if found is not None:
+                return replace(found, reason=CIRCUIT_FOR_RELIEF)
     return None
 
 
