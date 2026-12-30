@@ -14,7 +14,7 @@ def test_the_store_keys_are_strings(store: Dict[str, Any]) -> None:
 
 def test_the_store_is_provisioned_inside_the_free_allowance(store: Dict[str, Any]) -> None:
     throughput = store["ProvisionedThroughput"]
-    assert (throughput["ReadCapacityUnits"], throughput["WriteCapacityUnits"]) == (15, 15)
+    assert (throughput["ReadCapacityUnits"], throughput["WriteCapacityUnits"]) == (5, 15)
 
 
 def test_the_store_carries_no_index(store: Dict[str, Any]) -> None:

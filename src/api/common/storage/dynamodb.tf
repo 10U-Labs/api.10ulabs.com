@@ -1,7 +1,7 @@
 resource "aws_dynamodb_table" "store" {
   name           = local.table_name
   billing_mode   = "PROVISIONED"
-  read_capacity  = 15
+  read_capacity  = 5
   write_capacity = 15
   hash_key       = "PK"
   range_key      = "SK"
