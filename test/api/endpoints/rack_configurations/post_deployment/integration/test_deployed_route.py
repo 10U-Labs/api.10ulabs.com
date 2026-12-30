@@ -34,7 +34,7 @@ def test_the_read_preflight_allows_any_origin_through_the_deployed_api(
 def test_the_table_is_provisioned_inside_the_free_allowance(dynamodb_client: Any) -> None:
     table = dynamodb_client.describe_table(TableName=TABLE_NAME)["Table"]
     throughput = table["ProvisionedThroughput"]
-    assert (throughput["ReadCapacityUnits"], throughput["WriteCapacityUnits"]) == (2, 2)
+    assert (throughput["ReadCapacityUnits"], throughput["WriteCapacityUnits"]) == (1, 1)
 
 
 def test_the_table_keeps_point_in_time_recovery(dynamodb_client: Any) -> None:
