@@ -19,14 +19,16 @@ def test_the_preflight_allows_any_origin_through_the_deployed_api(
     assert headers["access-control-allow-origin"] == "*"
 
 
-def test_the_table_and_its_indexes_are_provisioned_inside_the_free_allowance(
-    dynamodb_client: Any
-) -> None:
+def test_the_table_carries_no_index(dynamodb_client: Any) -> None:
     table = dynamodb_client.describe_table(TableName=TABLE_NAME)["Table"]
-    throughputs = [table["ProvisionedThroughput"]] + [
-        index["ProvisionedThroughput"] for index in table["GlobalSecondaryIndexes"]
+    assert "GlobalSecondaryIndexes" not in table
+
+
+def test_the_table_is_provisioned_at_one_unit_each_way(dynamodb_client: Any) -> None:
+    provisioned = dynamodb_client.describe_table(TableName=TABLE_NAME)["Table"][
+        "ProvisionedThroughput"
     ]
-    assert [(t["ReadCapacityUnits"], t["WriteCapacityUnits"]) for t in throughputs] == [(2, 2)] * 3
+    assert [provisioned[f"{way}CapacityUnits"] for way in ("Read", "Write")] == [1, 1]
 
 
 def test_the_analytics_bucket_blocks_public_access(s3_client: Any) -> None:
