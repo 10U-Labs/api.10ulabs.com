@@ -14,7 +14,7 @@ def _list(_event: Dict[str, Any]) -> Dict[str, Any]:
     except ClientError as error:
         logger.error('Error reading the wan syntheses: %s', error)
         return error_response(500, 'Failed to read the wan syntheses')
-    return json_response(200, sorted(map(synthesis, syntheses), key=lambda one: one['id']))
+    return json_response(200, sorted(map(synthesis, syntheses), key=lambda row: row['id']))
 
 
 def lambda_handler(event: Dict[str, Any], _context: Any) -> Dict[str, Any]:

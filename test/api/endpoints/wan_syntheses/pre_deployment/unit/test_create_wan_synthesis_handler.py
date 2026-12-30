@@ -71,7 +71,8 @@ def _sort_keys(store: SimpleNamespace) -> List[str]:
 
 def _written(store: SimpleNamespace, sort_key: str) -> Dict[str, Any]:
     puts: List[Dict[str, Any]] = store.puts
-    return next(one["Item"] for one in puts if one["Item"]["SK"]["S"] == sort_key)
+    item: Dict[str, Any] = next(one["Item"] for one in puts if one["Item"]["SK"]["S"] == sort_key)
+    return item
 
 
 def test_a_full_body_answers_201(
@@ -124,9 +125,9 @@ def test_the_record_holds_the_label_the_scalar_inputs_and_status_creating(
     answer(_post())
     assert store.puts[0]["Item"] == {
         "PK": {"S": "wan-syntheses"}, "SK": {"S": "3"}, "label": {"S": "minuteman"},
-        "wan_pop_count": {"M": {"min": {"N": "3"}, "max": {"N": "6"}}},
-        "backbone_number_of_diverse_circuits": {"N": "3"}, "homing_degree": {"N": "2"},
         "convergence_promotion": {"BOOL": False},
+        "homing_degree": {"N": "2"}, "backbone_number_of_diverse_circuits": {"N": "3"},
+        "wan_pop_count": {"M": {"min": {"N": "3"}, "max": {"N": "6"}}},
         "knobs": {"M": {"coverage_target_miles": {"N": "1200"}}},
         "settings": {"M": {
             "compass_sector_count": {"N": "8"}, "wan_pop_search_memory_share": {"N": "0.6"},

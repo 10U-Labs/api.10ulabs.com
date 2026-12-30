@@ -179,8 +179,8 @@ def test_a_refused_span_correction_names_what_is_expected(served: Served) -> Non
 
 
 def test_a_refused_span_correction_changes_nothing(
-    fiber_segment_read: Callable[[], Dict[str, Any]], served: Served, store: SimpleNamespace,
-    carriers: List[Dict[str, Any]],
+    served: Served, store: SimpleNamespace, carriers: List[Dict[str, Any]],
+    fiber_segment_read: Callable[[], Dict[str, Any]],
 ) -> None:
     store.items.extend(carriers)
     refusal = served(put_fiber_segment({}))["error"]

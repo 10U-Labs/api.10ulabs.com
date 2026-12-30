@@ -217,23 +217,18 @@ def test_a_pair_allowed_two_circuits_between_them_is_given_both() -> None:
     assert _TWIN_SELECTION.segments == frozenset(_TWIN_CIRCUITS)
 
 
-_TWIN_SPLIT = fixtures.carrier_fiber_segments({
+_ZAYO_SEGMENTS: dict[tuple[str, str], tuple[float, tuple[str, ...]]] = {
     ("a", "p"): (1.0, ("zayo",)),
     ("b", "p"): (1.0, ("zayo",)),
     ("a", "q"): (1.0, ("zayo",)),
-    ("b", "q"): (1.0, ("lumen",)),
-})
+}
+_TWIN_SPLIT = fixtures.carrier_fiber_segments({**_ZAYO_SEGMENTS, ("b", "q"): (1.0, ("lumen",))})
 _TWIN_SPLIT_SELECTION = _selected(_TWIN_SPLIT, ("a", "b"))
 _FORK_WAN_POPS = ("a", "b", "c")
 _FORK = physical({
     ("a", "p"): 1.0, ("b", "p"): 1.0, ("a", "q"): 1.0, ("c", "q"): 1.0,
 })
-_FORK_SPLIT = fixtures.carrier_fiber_segments({
-    ("a", "p"): (1.0, ("zayo",)),
-    ("b", "p"): (1.0, ("zayo",)),
-    ("a", "q"): (1.0, ("zayo",)),
-    ("c", "q"): (1.0, ("lumen",)),
-})
+_FORK_SPLIT = fixtures.carrier_fiber_segments({**_ZAYO_SEGMENTS, ("c", "q"): (1.0, ("lumen",))})
 _FORK_OWNED = fixtures.carrier_fiber_segments({
     ("a", "p"): (1.0, ("zayo",)),
     ("b", "p"): (1.0, ("zayo",)),
